@@ -20,6 +20,10 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    base {
+        archivesName.set("veil-dns")
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
