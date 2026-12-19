@@ -1,0 +1,228 @@
+package com.veildns.app.data.catalog
+
+import com.veildns.app.data.model.DnsCategory
+import com.veildns.app.data.model.DnsProvider
+
+object BuiltInProviders {
+
+    const val DEFAULT_PROVIDER_ID = "cloudflare"
+
+    val all: List<DnsProvider> = listOf(
+        // FAST (Speed & Privacy — Unfiltered)
+        DnsProvider(
+            id = "cloudflare",
+            name = "Cloudflare",
+            description = "Cloudflare 1.1.1.1 (fast, private)",
+            category = DnsCategory.FAST,
+            ipv4 = listOf("1.1.1.1", "1.0.0.1"),
+            ipv6 = listOf("2606:4700:4700::1111", "2606:4700:4700::1001"),
+            dohUrl = "https://cloudflare-dns.com/dns-query",
+        ),
+        DnsProvider(
+            id = "google",
+            name = "Google",
+            description = "Google Public DNS",
+            category = DnsCategory.FAST,
+            ipv4 = listOf("8.8.8.8", "8.8.4.4"),
+            ipv6 = listOf("2001:4860:4860::8888", "2001:4860:4860::8844"),
+            dohUrl = "https://dns.google/dns-query",
+        ),
+        DnsProvider(
+            id = "mullvad",
+            name = "Mullvad",
+            description = "Mullvad DNS (no logging, no filtering)",
+            category = DnsCategory.FAST,
+            ipv4 = listOf("194.242.2.2"),
+            ipv6 = listOf("2a07:e340::2"),
+            dohUrl = "https://dns.mullvad.net/dns-query",
+        ),
+        DnsProvider(
+            id = "adguard_unfiltered",
+            name = "AdGuard Unfiltered",
+            description = "AdGuard Non-filtering (no blocking)",
+            category = DnsCategory.FAST,
+            ipv4 = listOf("94.140.14.140", "94.140.14.141"),
+            ipv6 = listOf("2a10:50c0::1:ff", "2a10:50c0::2:ff"),
+            dohUrl = "https://unfiltered.adguard-dns.com/dns-query",
+        ),
+        DnsProvider(
+            id = "cisco_opendns",
+            name = "Cisco OpenDNS",
+            description = "Cisco OpenDNS",
+            category = DnsCategory.FAST,
+            ipv4 = listOf("208.67.222.222", "208.67.220.220"),
+            ipv6 = listOf("2620:119:35::35", "2620:119:53::53"),
+            dohUrl = "https://doh.opendns.com/dns-query",
+        ),
+        DnsProvider(
+            id = "controld_unfiltered",
+            name = "Control D Unfiltered",
+            description = "Anycast, no-log unfiltered",
+            category = DnsCategory.FAST,
+            ipv4 = listOf("76.76.2.0", "76.76.10.0"),
+            ipv6 = listOf("2606:1a40::0", "2606:1a40:1::0"),
+            dohUrl = "https://freedns.controld.com/p0",
+        ),
+
+        // AD_BLOCK (Ad & Tracker Blocking)
+        DnsProvider(
+            id = "adguard_dns",
+            name = "AdGuard DNS",
+            description = "AdGuard DNS (blocks ads and trackers)",
+            category = DnsCategory.AD_BLOCK,
+            ipv4 = listOf("94.140.14.14", "94.140.15.15"),
+            ipv6 = listOf("2a10:50c0::ad1:ff", "2a10:50c0::ad2:ff"),
+            dohUrl = "https://dns.adguard-dns.com/dns-query",
+        ),
+        DnsProvider(
+            id = "mullvad_adblock",
+            name = "Mullvad Adblock",
+            description = "No-log + blocks ads and trackers",
+            category = DnsCategory.AD_BLOCK,
+            ipv4 = listOf("194.242.2.3"),
+            ipv6 = listOf("2a07:e340::3"),
+            dohUrl = "https://adblock.dns.mullvad.net/dns-query",
+        ),
+        DnsProvider(
+            id = "mullvad_base",
+            name = "Mullvad Base",
+            description = "Ads, trackers & malware protection",
+            category = DnsCategory.AD_BLOCK,
+            ipv4 = listOf("194.242.2.4"),
+            ipv6 = listOf("2a07:e340::4"),
+            dohUrl = "https://base.dns.mullvad.net/dns-query",
+        ),
+        DnsProvider(
+            id = "controld_ads_trackers",
+            name = "Control D Ads & Trackers",
+            description = "Malware + curated ad & tracker blocking",
+            category = DnsCategory.AD_BLOCK,
+            ipv4 = listOf("76.76.2.2", "76.76.10.2"),
+            ipv6 = listOf("2606:1a40::2", "2606:1a40:1::2"),
+            dohUrl = "https://freedns.controld.com/p2",
+        ),
+        DnsProvider(
+            id = "controld_hagezi_pro",
+            name = "Control D HaGeZi Pro",
+            description = "Community blocklist for aggressive ad/tracker blocking",
+            category = DnsCategory.AD_BLOCK,
+            ipv4 = listOf("76.76.2.41", "76.76.10.41"),
+            ipv6 = listOf("2606:1a40::41", "2606:1a40:1::41"),
+            dohUrl = "https://freedns.controld.com/x-hagezi-pro",
+        ),
+        DnsProvider(
+            id = "dns4eu_protective_noads",
+            name = "DNS4EU Protective + NoAds",
+            description = "EU-jurisdiction malware & ad blocking",
+            category = DnsCategory.AD_BLOCK,
+            ipv4 = listOf("86.54.11.13", "86.54.11.213"),
+            ipv6 = listOf("2a13:1001::86:54:11:13", "2a13:1001::86:54:11:213"),
+            dohUrl = "https://noads.joindns4.eu/dns-query",
+        ),
+
+        // SECURITY (Security & Malware Protection)
+        DnsProvider(
+            id = "cloudflare_security",
+            name = "Cloudflare Security",
+            description = "Cloudflare 1.1.1.2 (blocks malware)",
+            category = DnsCategory.SECURITY,
+            ipv4 = listOf("1.1.1.2", "1.0.0.2"),
+            ipv6 = listOf("2606:4700:4700::1112", "2606:4700:4700::1002"),
+            dohUrl = "https://security.cloudflare-dns.com/dns-query",
+        ),
+        DnsProvider(
+            id = "quad9",
+            name = "Quad9",
+            description = "Quad9 (malware blocking, privacy-focused)",
+            category = DnsCategory.SECURITY,
+            ipv4 = listOf("9.9.9.9", "149.112.112.112"),
+            ipv6 = listOf("2620:fe::fe", "2620:fe::9"),
+            dohUrl = "https://dns.quad9.net/dns-query",
+        ),
+        DnsProvider(
+            id = "cleanbrowsing_security",
+            name = "CleanBrowsing Security",
+            description = "Hourly-updated malware & phishing filter",
+            category = DnsCategory.SECURITY,
+            ipv4 = listOf("185.228.168.9", "185.228.169.9"),
+            ipv6 = listOf("2a0d:2a00:1::2", "2a0d:2a00:2::2"),
+            dohUrl = "https://doh.cleanbrowsing.org/doh/security-filter/",
+        ),
+        DnsProvider(
+            id = "dns4eu_protective",
+            name = "DNS4EU Protective",
+            description = "EU privacy-focused malware & phishing block",
+            category = DnsCategory.SECURITY,
+            ipv4 = listOf("86.54.11.1", "86.54.11.201"),
+            ipv6 = listOf("2a13:1001::86:54:11:1", "2a13:1001::86:54:11:201"),
+            dohUrl = "https://protective.joindns4.eu/dns-query",
+        ),
+
+        // FAMILY (Family & Content Filtering)
+        DnsProvider(
+            id = "cloudflare_family",
+            name = "Cloudflare Family",
+            description = "Cloudflare 1.1.1.3 (blocks malware + adult content)",
+            category = DnsCategory.FAMILY,
+            ipv4 = listOf("1.1.1.3", "1.0.0.3"),
+            ipv6 = listOf("2606:4700:4700::1113", "2606:4700:4700::1003"),
+            dohUrl = "https://family.cloudflare-dns.com/dns-query",
+        ),
+        DnsProvider(
+            id = "adguard_family",
+            name = "AdGuard Family",
+            description = "AdGuard Family (ads + adult content + safe search)",
+            category = DnsCategory.FAMILY,
+            ipv4 = listOf("94.140.14.15", "94.140.15.16"),
+            ipv6 = listOf("2a10:50c0::bad1:ff", "2a10:50c0::bad2:ff"),
+            dohUrl = "https://family.adguard-dns.com/dns-query",
+        ),
+        DnsProvider(
+            id = "cleanbrowsing_family",
+            name = "CleanBrowsing Family",
+            description = "CleanBrowsing Family filter (strict adult, proxy/VPN & SafeSearch)",
+            category = DnsCategory.FAMILY,
+            ipv4 = listOf("185.228.168.168", "185.228.169.168"),
+            ipv6 = listOf("2a0d:2a00:1::", "2a0d:2a00:2::"),
+            dohUrl = "https://doh.cleanbrowsing.org/doh/family-filter/",
+        ),
+        DnsProvider(
+            id = "cleanbrowsing_adult",
+            name = "CleanBrowsing Adult",
+            description = "Blocks adult content while allowing Reddit & VPNs",
+            category = DnsCategory.FAMILY,
+            ipv4 = listOf("185.228.168.10", "185.228.169.11"),
+            ipv6 = listOf("2a0d:2a00:1::1", "2a0d:2a00:2::1"),
+            dohUrl = "https://doh.cleanbrowsing.org/doh/adult-filter/",
+        ),
+        DnsProvider(
+            id = "mullvad_family",
+            name = "Mullvad Family",
+            description = "Ads, trackers, malware, adult & gambling block",
+            category = DnsCategory.FAMILY,
+            ipv4 = listOf("194.242.2.6"),
+            ipv6 = listOf("2a07:e340::6"),
+            dohUrl = "https://family.dns.mullvad.net/dns-query",
+        ),
+        DnsProvider(
+            id = "controld_family",
+            name = "Control D Family",
+            description = "Malware, ads, adult, drugs & alcohol block",
+            category = DnsCategory.FAMILY,
+            ipv4 = listOf("76.76.2.4", "76.76.10.4"),
+            ipv6 = listOf("2606:1a40::4", "2606:1a40:1::4"),
+            dohUrl = "https://freedns.controld.com/family",
+        ),
+        DnsProvider(
+            id = "opendns_familyshield",
+            name = "OpenDNS FamilyShield",
+            description = "Pre-configured adult content filter",
+            category = DnsCategory.FAMILY,
+            ipv4 = listOf("208.67.222.123", "208.67.220.123"),
+            ipv6 = emptyList(),
+            dohUrl = "https://doh.familyshield.opendns.com/dns-query",
+        ),
+    )
+
+    val defaultProvider: DnsProvider = all.first { it.id == DEFAULT_PROVIDER_ID }
+}
