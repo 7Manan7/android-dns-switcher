@@ -89,8 +89,18 @@ class DohResolver(
         }
 
     fun shutdown() {
-        client.dispatcher.executorService.shutdown()
-        client.connectionPool.evictAll()
+        val httpClient = client
+        Thread(
+            {
+                runCatching { httpClient.dispatcher.cancelAll() }
+                runCatching { httpClient.connectionPool.evictAll() }
+                runCatching { httpClient.dispatcher.executorService.shutdown() }
+            },
+            "veildns-doh-shutdown",
+        ).apply {
+            isDaemon = true
+            start()
+        }
     }
 
     companion object {
